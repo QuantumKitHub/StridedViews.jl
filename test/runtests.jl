@@ -343,7 +343,7 @@ if !is_buildkite
             e
         end
         @test err isa ArgumentError
-        @test err.msg == "Invalid permutation of length 3: (1, 1, 2)"
+        @test err.msg == "invalid permutation of length 3: (1, 1, 2)"
         @test_throws ArgumentError permutedims(B, (1, 2))
         @test_throws ArgumentError permutedims(B, [3, 1])
         @test_throws DimensionMismatch sreshape(B, (5, 5))
@@ -353,7 +353,7 @@ if !is_buildkite
             e
         end
         @test sprint(showerror, err) ==
-            "DimensionMismatch: Cannot reshape a StridedView of size (2, 3, 4) (length 24) to size (5, 5) (length 25)"
+            "DimensionMismatch: cannot reshape a StridedView of size (2, 3, 4) (length 24) to size (5, 5) (length 25)"
         @test_throws DimensionMismatch sreshape(StridedView(zeros(2, 0)), (3, 1))
         @test_throws DimensionMismatch sreshape(B, (2, 3, 4, 0))
         @test_throws StridedViews.ReshapeException sreshape(B[:, 1:2, :], (2, 8))

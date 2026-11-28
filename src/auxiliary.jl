@@ -4,16 +4,16 @@
 # message does not end up in the code of the (often inlined) callers. Messages with
 # interpolation are `LazyString`s, so that they are only built when they are shown.
 @noinline function _throw_reshape_dimensionmismatch(oldsize::Dims, newsize::Dims)
-    throw(DimensionMismatch(lazy"Cannot reshape a StridedView of size $oldsize (length $(prod(oldsize))) to size $newsize (length $(prod(newsize)))"))
+    throw(DimensionMismatch(lazy"cannot reshape a StridedView of size $oldsize (length $(prod(oldsize))) to size $newsize (length $(prod(newsize)))"))
 end
 @noinline function _throw_invalidperm(N::Int, p)
-    throw(ArgumentError(lazy"Invalid permutation of length $N: $p"))
+    throw(ArgumentError(lazy"invalid permutation of length $N: $p"))
 end
 @noinline function _throw_reinterpret_eltype(S::Type, T::Type)
-    throw(ArgumentError(lazy"Cannot create StridedView with reinterpretation from $S to $T"))
+    throw(ArgumentError(lazy"cannot reinterpret a StridedView with element type $S as element type $T: both must be bits types of the same size"))
 end
 @noinline function _throw_reinterpret_op()
-    throw(ArgumentError("Cannot create StridedView with reinterpretation from view with non-identity operation"))
+    throw(ArgumentError("cannot reinterpret a StridedView with a non-identity operation (conj, transpose or adjoint)"))
 end
 
 # Check whether p is a valid permutation of length N

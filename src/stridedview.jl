@@ -284,7 +284,7 @@ struct ReshapeException{N₁, N₂} <: Exception
     strides::Dims{N₂}
 end
 function Base.show(io::IO, e::ReshapeException)
-    msg = "Cannot reshape a StridedView with size $(e.oldsize) and strides $(e.strides) to newsize=$(e.newsize) without allocating, try `sreshape(copy(array), newsize)` or fall back to `reshape(array, newsize)`."
+    msg = "cannot reshape a StridedView of size $(e.oldsize) and strides $(e.strides) to size $(e.newsize) without copying; use `sreshape(copy(a), newsize)` or `reshape(a, newsize)` instead"
     return print(io, msg)
 end
 @noinline function _throw_reshapeexception(newsize::Dims, oldsize::Dims, strides::Dims)
